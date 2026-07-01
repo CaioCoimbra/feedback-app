@@ -1,7 +1,8 @@
 import { useState } from "react";
 import AdminListItem from "./AdminListItem";
 import Button from "./Button";
-import ModelAdminItem from "./ModelAdminItem";
+import ModalAdminItem from "./ModalAdminItem";
+import { bancoQuestoes } from "@/pages/api/bancoDeQuestoes";
 
 export default function AdminList() {
 
@@ -9,12 +10,18 @@ export default function AdminList() {
 
     return (
         <>
-            <h2 className="text-3xl font-semibold">Questões</h2>
+            <h2 className="text-3xl font-semibold">{bancoQuestoes.length} Questões</h2>
             <ul className="flex flex-col gap-5 px-5">
-                <AdminListItem setAbrirModal={setAbrirModal} />
+                {bancoQuestoes.map((questao) => (
+                    <AdminListItem 
+                        key={questao.id} 
+                        questao={questao}
+                        setAbrirModal={setAbrirModal} 
+                    />
+                ))}
             </ul>
             <Button anyActive texto="Adicionar" onClick={() => setAbrirModal([true, "Criar"])} />
-            <ModelAdminItem abrirModal={abrirModal} setAbrirModal={setAbrirModal} modalTitle={abrirModal[1]}/>
+            <ModalAdminItem abrirModal={abrirModal} setAbrirModal={setAbrirModal} modalTitle={abrirModal[1]}/>
         </>
     )
 }
