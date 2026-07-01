@@ -3,7 +3,7 @@ import { IconDelete, IconDots, IconEdit } from "./icons";
 interface Questao {
     id: number;
     pergunta: string;
-    tipo: string;
+    tipo: number;
 }
 
 interface AdminListItemProps {

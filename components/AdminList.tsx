@@ -1,12 +1,46 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AdminListItem from "./AdminListItem";
 import Button from "./Button";
 import ModalAdminItem from "./ModalAdminItem";
-import { bancoQuestoes } from "@/pages/api/bancoDeQuestoes";
+
+interface Questao {
+    id: number;
+    pergunta: string;
+    tipo: number;
+}
 
 export default function AdminList() {
 
+    const [bancoQuestoes, setBancoQuestoes] = useState<Questao[]>([]);
     const [abrirModal, setAbrirModal] = useState<[boolean, string]>([false, ""]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+    async function carregarQuestoes() {
+        try {
+            const response = await fetch('/api/questoes');
+            
+            if (!response.ok) {
+                const textoErro = await response.text();
+                console.error("Erro do Servidor (HTML):", textoErro);
+                return;
+            }
+
+            const dados = await response.json();
+            setBancoQuestoes(dados);
+        } catch (error) {
+            console.error("Erro na requisição:", error);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    carregarQuestoes();
+}, []);
+
+    if (loading) {
+        return <p className="text-center p-5">Carregando questões...</p>;
+    }
 
     return (
         <>
