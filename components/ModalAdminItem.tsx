@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Button from "./Button"
 
 interface PropsModelAdminItem {
@@ -8,12 +9,41 @@ interface PropsModelAdminItem {
 
 export default function ModelAdminItem(props: PropsModelAdminItem) {
 
+    const [pergunta, setPergunta] = useState("");
+    const [tipo, setTipo] = useState(1);
+
     const divInputStyle = "flex items-center justify-between text-2xl gap-10"
 
     const deveApagar = props.modalTitle === "Apagar";
 
     function fecharModal() {
         props.setAbrirModal([false, ""])
+    }
+
+    async function salvar() {
+
+        if (props.modalTitle === "Criar") {
+
+            const resposta = await fetch(
+                "https://mediumspringgreen-mandrill-183827.hostingersite.com/api/inserir.php",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        pergunta,
+                        tipo,
+                    }),
+                }
+            );
+
+            const dados = await resposta.json();
+
+            if (dados.sucesso) {
+                fecharModal();
+            }
+        }
     }
 
     return (
@@ -28,11 +58,19 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
                     <>
                         <div className={`${divInputStyle} flex-col md:flex-row items-start gap-5!`}>
                             <label htmlFor="">Pergunta</label>
-                            <input className="bg-slate-100 px-3 py-2 rounded-lg text-lg flex-1 w-full" type="text" />
+                            <input
+                                value={pergunta}
+                                onChange={(e) => setPergunta(e.target.value)}
+                                className="bg-slate-100 px-3 py-2 rounded-lg text-lg flex-1 w-full" type="text"
+                            />
                         </div>
                         <div className={divInputStyle}>
                             <label htmlFor="">Tipo</label>
-                            <select className="text-lg bg-slate-100 rounded-lg px-3 py-2" name="" id="">
+                            <select
+                                value={tipo}
+                                onChange={(e) => setTipo(Number(e.target.value))}
+                                className="text-lg bg-slate-100 rounded-lg px-3 py-2"
+                            >
                                 <option value={1}>Booleano</option>
                                 <option value={2}>Escala de 1x5</option>
                                 <option value={3}>Escala de 1x10</option>
@@ -41,11 +79,11 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
                     </>
                 ) : (
                     <>
-                    
+
                     </>
                 )}
 
-                <Button anyActive texto={props.modalTitle} />
+                <Button anyActive texto={props.modalTitle} onClick={salvar} />
             </div>
         </div>
     )

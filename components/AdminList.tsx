@@ -13,49 +13,41 @@ export default function AdminList() {
 
     const [bancoQuestoes, setBancoQuestoes] = useState<Questao[]>([]);
     const [abrirModal, setAbrirModal] = useState<[boolean, string]>([false, ""]);
-    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-    async function carregarQuestoes() {
-        try {
-            const response = await fetch('/api/questoes');
-            
-            if (!response.ok) {
-                const textoErro = await response.text();
-                console.error("Erro do Servidor (HTML):", textoErro);
-                return;
+        async function carregarQuestoes() {
+            try {
+                const resposta = await fetch(
+                    "https://mediumspringgreen-mandrill-183827.hostingersite.com/api/listar.php"
+                );
+
+                const dados: Questao[] = await resposta.json();
+
+                setBancoQuestoes(dados);
+            } catch (erro) {
+                console.error("Erro ao buscar questões:", erro);
             }
-
-            const dados = await response.json();
-            setBancoQuestoes(dados);
-        } catch (error) {
-            console.error("Erro na requisição:", error);
-        } finally {
-            setLoading(false);
         }
-    }
 
-    carregarQuestoes();
-}, []);
+        carregarQuestoes();
+    }, []);
 
-    if (loading) {
-        return <p className="text-center p-5">Carregando questões...</p>;
-    }
+    console.log(bancoQuestoes)
 
     return (
         <>
             <h2 className="text-3xl font-semibold">{bancoQuestoes.length} Questões</h2>
             <ul className="flex flex-col gap-5 px-5">
                 {bancoQuestoes.map((questao) => (
-                    <AdminListItem 
-                        key={questao.id} 
+                    <AdminListItem
+                        key={questao.id}
                         questao={questao}
-                        setAbrirModal={setAbrirModal} 
+                        setAbrirModal={setAbrirModal}
                     />
                 ))}
             </ul>
             <Button anyActive texto="Adicionar" onClick={() => setAbrirModal([true, "Criar"])} />
-            <ModalAdminItem abrirModal={abrirModal} setAbrirModal={setAbrirModal} modalTitle={abrirModal[1]}/>
+            <ModalAdminItem abrirModal={abrirModal} setAbrirModal={setAbrirModal} modalTitle={abrirModal[1]} />
         </>
     )
 }
