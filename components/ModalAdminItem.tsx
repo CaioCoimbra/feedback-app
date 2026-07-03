@@ -2,12 +2,14 @@ import { useState } from "react";
 import Button from "./Button"
 
 interface PropsModelAdminItem {
-    abrirModal: [boolean, string],
+    abrirModal: [boolean, string, number?],
     modalTitle: string,
     setAbrirModal: (valor: [boolean, string]) => void;
 }
 
 export default function ModelAdminItem(props: PropsModelAdminItem) {
+
+    const id = props.abrirModal[2]
 
     const [pergunta, setPergunta] = useState("");
     const [tipo, setTipo] = useState(1);
@@ -22,27 +24,43 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
 
     async function salvar() {
 
-        if (props.modalTitle === "Criar") {
+        let url = "";
 
-            const resposta = await fetch(
-                "https://mediumspringgreen-mandrill-183827.hostingersite.com/api/inserir.php",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        pergunta,
-                        tipo,
-                    }),
-                }
-            );
+        switch (props.modalTitle) {
 
-            const dados = await resposta.json();
+            case "Criar":
+                url = "/api/inserir.php";
+                break;
 
-            if (dados.sucesso) {
-                fecharModal();
+            case "Editar":
+                url = "/api/editar.php";
+                break;
+
+            case "Apagar":
+                url = "/api/excluir.php";
+                break;
+        }
+
+        const body =
+            props.modalTitle === "Apagar"
+                ? { id }
+                : { id, pergunta, tipo };
+
+        const resposta = await fetch(
+            `https://mediumspringgreen-mandrill-183827.hostingersite.com${url}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(body),
             }
+        );
+
+        const dados = await resposta.json();
+
+        if (dados.sucesso) {
+            fecharModal();
         }
     }
 
@@ -79,7 +97,6 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
                     </>
                 ) : (
                     <>
-
                     </>
                 )}
 
