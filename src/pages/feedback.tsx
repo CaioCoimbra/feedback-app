@@ -1,7 +1,10 @@
+import { useRouter } from "next/router";
 import Button from "../../components/Button";
 import Header from "../../components/Header";
 
 export default function Feedback() {
+    const router = useRouter()
+
     return (
         <>
             <Header />
@@ -13,8 +16,8 @@ export default function Feedback() {
                     </div>
                     <textarea className="flex-1 text-lg bg-slate-100 w-full rounded-lg px-3 py-2 resize-none" name="" id="" placeholder="Escreva aqui..."></textarea>
                     <div className="flex justify-between">
-                        <Button voltar texto="Cancelar" anyActive />
-                        <Button voltar texto="Enviar" anyActive />
+                        <Button texto="Cancelar" Active onClick={() => router.back()} />
+                        <Button texto="Enviar" Active onClick={() => router.push("/finalizado")} /> {/* So deixar ativo caso tenha mais de 10 palavras no input box */}
                     </div>
                 </div>
             </main>

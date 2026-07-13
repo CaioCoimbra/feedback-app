@@ -1,10 +1,16 @@
-export default function Counter({ isUltimo = false }: { isUltimo?: boolean }) {
+interface CounterProps {
+    tamanhoQuest: number
+    indexAtual: number
+}
 
-    const isEnd = isUltimo
+export default function Counter(props: CounterProps) {
+
+    const tamanhoQuestItem = +props.tamanhoQuest
+    const numPergunta = +props.indexAtual + 1
 
     return (
         <>
-            <h3>Pergunta <strong>{isEnd ? "12" : "2"}</strong> de <strong>12</strong></h3>
+            <h3>Pergunta <strong>{numPergunta}</strong> de <strong>{tamanhoQuestItem}</strong></h3>
         </>
     )
 }

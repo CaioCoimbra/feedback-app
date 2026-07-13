@@ -50,7 +50,7 @@ export default function AdminList() {
                     />
                 ))}
             </ul>
-            <Button anyActive texto="Adicionar" onClick={() => setAbrirModal([true, "Criar"])} />
+            <Button Active texto="Adicionar" onClick={() => setAbrirModal([true, "Criar"])} />
             <ModalAdminItem abrirModal={abrirModal} setAbrirModal={setAbrirModal} modalTitle={abrirModal[1]} />
         </>
     )

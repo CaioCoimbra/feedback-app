@@ -12,6 +12,7 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
     const id = props.abrirModal[2]
 
     const [pergunta, setPergunta] = useState("");
+    
     const [tipo, setTipo] = useState(1);
 
     const divInputStyle = "flex items-center justify-between text-2xl gap-10"
@@ -67,9 +68,10 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
     return (
         <div className={`${props.abrirModal[0] ? 'flex' : 'hidden'} flex-col fixed top-0 bg-zinc-500/50 h-screen w-screen justify-center items-center`}>
             <div className={`flex flex-col bg-white ${deveApagar ? 'h-52' : 'h-100'} w-[95%] md:w-150 rounded-2xl px-5 py-4 justify-between`}>
-                <div className="flex flex-col w-full">
+                <div className="relative flex flex-col w-full">
                     <span className="flex justify-end cursor-pointer select-none" onClick={fecharModal}>X</span>
                     <h3 className="text-3xl font-semibold">{props.modalTitle} Item</h3>
+                    <span className="absolute flex left-0 opacity-30 text-[12px]">id: {id}</span>
                 </div>
 
                 {!deveApagar ? (
@@ -100,7 +102,7 @@ export default function ModelAdminItem(props: PropsModelAdminItem) {
                     </>
                 )}
 
-                <Button anyActive texto={props.modalTitle} onClick={salvar} />
+                <Button Active texto={props.modalTitle} onClick={salvar} />
             </div>
         </div>
     )

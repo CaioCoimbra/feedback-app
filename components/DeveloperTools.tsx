@@ -163,7 +163,6 @@ export default function DeveloperTools(props: DeveloperToolsProps) {
                 <h3 className='text-center'>DevTools</h3>
                 <ul className="w-full">
                     {buttonTool("Transformar em Boolean", transformarEmBoolean, ativos.boolean)}
-                    {buttonTool("Transformar em Último", transformarEmUltimo, ativos.ultimo)}
                     {rangeInputTool("Mudar o Range", enviarDados)}
                     {textInputTool("Mudar a Questão")}
                     {irAoAdmin("Ir ao Admin")}
